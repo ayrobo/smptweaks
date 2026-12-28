@@ -18,3 +18,9 @@ permissions:
   smptweaks.teleportaccept:
     description: Accept teleportation requests
     default: true
+  smptweaks.message:
+    description: Direct message players
+    default: true
+  smptweaks.afk:
+    description: Be invulnerable when AFK
+    default: true

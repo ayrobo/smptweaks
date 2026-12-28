@@ -20,6 +20,9 @@ public class Bootstrap implements PluginBootstrap {
             event.registrar().register(TeleportAcceptCommand.createCommand(), List.of("tpaccept"));
             event.registrar().register(TeleportCancelCommand.createCommand(), List.of("tpcancel", "tpc"));
             event.registrar().register(TeleportHereCommand.createCommand(), List.of("tpaskhere", "tpahere"));
+            event.registrar().register(MessageCommand.createCommand(), List.of("msg", "m", "pm", "dm"));
+            event.registrar().register(ReplyCommand.createCommand(), List.of("r"));
+            event.registrar().register(AFKCommand.createCommand(), List.of("away"));
         });
     }
 
