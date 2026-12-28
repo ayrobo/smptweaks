@@ -23,6 +23,10 @@ public class TeleportCancelCommand {
     public static int cancelTeleport(@NotNull final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         final Player executorPlayer = (Player) context.getSource().getExecutor();
 
+        if (executorPlayer == null) {
+            throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
+        }
+
         if (TeleportHandler.teleportRequests.remove(executorPlayer) == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("You have no pending requests!")).create();
         }

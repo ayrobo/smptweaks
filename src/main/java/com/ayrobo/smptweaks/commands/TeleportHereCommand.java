@@ -29,7 +29,7 @@ public class TeleportHereCommand {
                             }
                             return builder.buildFuture();
                         })
-                        .executes(TeleportAskCommand::requestTeleport))
+                        .executes(TeleportHereCommand::requestTeleport))
                 .build();
     }
 
@@ -38,6 +38,10 @@ public class TeleportHereCommand {
 
         final Player desiredPlayer = Bukkit.getPlayer(desiredPlayerName);
         final Player executorPlayer = (Player) context.getSource().getExecutor();
+
+        if (executorPlayer == null) {
+            throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
+        }
 
         if (desiredPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player does not exist!")).create();
@@ -51,7 +55,7 @@ public class TeleportHereCommand {
             throw new SimpleCommandExceptionType(new LiteralMessage("You already sent a request!")).create();
         }
 
-        TeleportHandler.teleportRequests.put(executorPlayer, new TeleportRequest(desiredPlayer, TeleportType.TO));
+        TeleportHandler.teleportRequests.put(executorPlayer, new TeleportRequest(desiredPlayer, TeleportType.HERE));
 
         executorPlayer.sendRichMessage("<green>Sent a teleport request!");
         executorPlayer.sendRichMessage("<green>Type <gold>/teleportcancel <green>to cancel the request.");

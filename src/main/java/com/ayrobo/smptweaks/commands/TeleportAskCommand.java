@@ -39,6 +39,10 @@ public class TeleportAskCommand {
         final Player desiredPlayer = Bukkit.getPlayer(desiredPlayerName);
         final Player executorPlayer = (Player) context.getSource().getExecutor();
 
+        if (executorPlayer == null) {
+            throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
+        }
+
         if (desiredPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player does not exist!")).create();
         }

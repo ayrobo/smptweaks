@@ -1,9 +1,6 @@
 package com.ayrobo.smptweaks;
 
-import com.ayrobo.smptweaks.commands.BaseCommand;
-import com.ayrobo.smptweaks.commands.TeleportAcceptCommand;
-import com.ayrobo.smptweaks.commands.TeleportAskCommand;
-import com.ayrobo.smptweaks.commands.TeleportCancelCommand;
+import com.ayrobo.smptweaks.commands.*;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 import io.papermc.paper.plugin.bootstrap.PluginProviderContext;
@@ -22,6 +19,7 @@ public class Bootstrap implements PluginBootstrap {
             event.registrar().register(TeleportAskCommand.createCommand(), List.of("tpask", "tpa"));
             event.registrar().register(TeleportAcceptCommand.createCommand(), List.of("tpaccept"));
             event.registrar().register(TeleportCancelCommand.createCommand(), List.of("tpcancel", "tpc"));
+            event.registrar().register(TeleportHereCommand.createCommand(), List.of("tpaskhere", "tpahere"));
         });
     }
 
