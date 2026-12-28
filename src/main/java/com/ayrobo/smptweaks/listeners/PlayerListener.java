@@ -20,7 +20,7 @@ public class PlayerListener implements Listener {
 
         for (final Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             final TeleportRequest teleportRequest = TeleportHandler.teleportRequests.get(onlinePlayer);
-            if (teleportRequest.otherPlayer() == leftPlayer) {
+            if (teleportRequest != null && teleportRequest.otherPlayer() == leftPlayer) {
                 TeleportHandler.teleportRequests.remove(onlinePlayer);
                 Plugin.Instance.logger.info("Removed " + onlinePlayer.getName() + "'s teleport request (desired player left the game)");
             }

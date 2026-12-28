@@ -43,7 +43,7 @@ public class TeleportAcceptCommand {
         }
 
         final TeleportRequest teleportRequest = TeleportHandler.teleportRequests.get(desiredPlayer);
-        if (teleportRequest.otherPlayer() != executorPlayer) {
+        if (teleportRequest == null || teleportRequest.otherPlayer() != executorPlayer) {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player didn't send a request!")).create();
         }
 

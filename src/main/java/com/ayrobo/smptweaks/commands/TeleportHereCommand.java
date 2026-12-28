@@ -18,7 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class TeleportHereCommand {
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
-        return Commands.literal("teleportask")
+        return Commands.literal("teleporthere")
                 .requires(source -> source.getSender().hasPermission("smptweaks.teleportask"))
                 .then(Commands.argument("player", StringArgumentType.word())
                         .suggests((context, builder) -> {
