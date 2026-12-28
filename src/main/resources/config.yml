@@ -1,0 +1,5 @@
+# Griefing
+tnt-minecart-radius: 4.0
+
+allow-tnt: true
+allow-creeper-grief: true

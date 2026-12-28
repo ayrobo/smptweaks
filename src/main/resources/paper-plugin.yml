@@ -1,0 +1,20 @@
+name: SMPTweaks
+version: '0.1'
+description: Adds enhancements to survival
+bootstrapper: com.ayrobo.smptweaks.Bootstrap
+main: com.ayrobo.smptweaks.Plugin
+load: POSTWORLD
+api-version: '26.4'
+authors:
+  - AyRobo
+
+permissions:
+  smptweaks.configuration:
+    description: Access to configuration
+    default: op
+  smptweaks.teleportask:
+    description: Teleportation requests
+    default: true
+  smptweaks.teleportaccept:
+    description: Accept teleportation requests
+    default: true
