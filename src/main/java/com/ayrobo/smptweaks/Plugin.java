@@ -8,7 +8,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.ArrayList;
 import java.util.Dictionary;
 import java.util.Hashtable;
 import java.util.List;
@@ -19,18 +18,17 @@ public class Plugin extends JavaPlugin {
     public Logger logger;
 
     public static Dictionary<Player, Player> playerChatDictionary = new Hashtable<>();
-    public static List<Player> afkPlayers = new ArrayList<>();
 
     @Override
     public void onEnable() {
         Instance = this;
-        this.saveDefaultConfig();
+        saveDefaultConfig();
 
-        final PluginManager pluginManager = this.getServer().getPluginManager();
+        PluginManager pluginManager = getServer().getPluginManager();
         pluginManager.registerEvents(new ExplosiveListener(), this);
         pluginManager.registerEvents(new PlayerListener(), this);
 
-        this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             event.registrar().register(BaseCommand.createCommand());
             event.registrar().register(TeleportAskCommand.createCommand(), List.of("tpask", "tpa"));
             event.registrar().register(TeleportAcceptCommand.createCommand(), List.of("tpaccept"));
@@ -38,10 +36,9 @@ public class Plugin extends JavaPlugin {
             event.registrar().register(TeleportHereCommand.createCommand(), List.of("tpaskhere", "tpahere"));
             event.registrar().register(MessageCommand.createCommand(), List.of("msg", "m", "pm", "dm"));
             event.registrar().register(ReplyCommand.createCommand(), List.of("r"));
-            event.registrar().register(AFKCommand.createCommand(), List.of("away"));
         });
 
-        logger = this.getLogger();
+        logger = getLogger();
         logger.info("Initialized SMPTweaks");
     }
 }

@@ -11,7 +11,6 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 public class ReplyCommand {
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
@@ -22,13 +21,13 @@ public class ReplyCommand {
                 .build();
     }
 
-    public static int reply(@NotNull final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        final Player executorPlayer = (Player) context.getSource().getExecutor();
+    public static int reply(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        Player executorPlayer = (Player) context.getSource().getExecutor();
         if (executorPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
         }
 
-        final Player desiredPlayer = Plugin.playerChatDictionary.get(executorPlayer);
+        Player desiredPlayer = Plugin.playerChatDictionary.get(executorPlayer);
         if (desiredPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("You didn't message anyone!")).create();
         }
@@ -37,7 +36,7 @@ public class ReplyCommand {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player is not online!")).create();
         }
 
-        final String message = StringArgumentType.getString(context, "message");
+        String message = StringArgumentType.getString(context, "message");
         desiredPlayer.sendRichMessage("<gray>" + executorPlayer.name() + ": " + message);
         executorPlayer.sendRichMessage("<gray>" + executorPlayer.name() + ": " + message);
 

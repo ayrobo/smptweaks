@@ -10,7 +10,6 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 public class TeleportCancelCommand {
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
@@ -20,9 +19,8 @@ public class TeleportCancelCommand {
                 .build();
     }
 
-    public static int cancelTeleport(@NotNull final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        final Player executorPlayer = (Player) context.getSource().getExecutor();
-
+    public static int cancelTeleport(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        Player executorPlayer = (Player) context.getSource().getExecutor();
         if (executorPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
         }

@@ -10,8 +10,8 @@ import org.bukkit.event.entity.ExplosionPrimeEvent;
 public class ExplosiveListener implements Listener {
     @EventHandler
     public void onExplode(ExplosionPrimeEvent event) {
-        final EntityType entityType = event.getEntityType();
-        final FileConfiguration config = Plugin.Instance.getConfig();
+        EntityType entityType = event.getEntityType();
+        FileConfiguration config = Plugin.Instance.getConfig();
 
         switch (entityType) {
             case TNT_MINECART:
@@ -28,7 +28,7 @@ public class ExplosiveListener implements Listener {
                 break;
             case CREEPER:
                 if (!config.getBoolean("allow-creeper-grief"))
-                    event.setCancelled(true);
+                    event.setRadius(0.0F);
                 break;
         }
     }

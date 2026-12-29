@@ -13,7 +13,6 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
 
 public class TeleportAcceptCommand {
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
@@ -21,8 +20,8 @@ public class TeleportAcceptCommand {
                 .requires(source -> source.getSender().hasPermission("smptweaks.teleportaccept"))
                 .then(Commands.argument("player", StringArgumentType.word())
                         .suggests((context, builder) -> {
-                            final Player executorPlayer = (Player) context.getSource().getExecutor();
-                            for (final Player player : Bukkit.getOnlinePlayers()) {
+                            Player executorPlayer = (Player) context.getSource().getExecutor();
+                            for (Player player : Bukkit.getOnlinePlayers()) {
                                 if (player != executorPlayer)
                                     builder.suggest(player.getName());
                             }
@@ -32,17 +31,17 @@ public class TeleportAcceptCommand {
                 .build();
     }
 
-    public static int acceptTeleport(@NotNull final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        final String desiredPlayerName = StringArgumentType.getString(context, "player");
+    public static int acceptTeleport(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        String desiredPlayerName = StringArgumentType.getString(context, "player");
 
-        final Player desiredPlayer = Bukkit.getPlayer(desiredPlayerName);
-        final Player executorPlayer = (Player) context.getSource().getExecutor();
+        Player desiredPlayer = Bukkit.getPlayer(desiredPlayerName);
+        Player executorPlayer = (Player) context.getSource().getExecutor();
 
         if (desiredPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player does not exist!")).create();
         }
 
-        final TeleportRequest teleportRequest = TeleportHandler.teleportRequests.get(desiredPlayer);
+        TeleportRequest teleportRequest = TeleportHandler.teleportRequests.get(desiredPlayer);
         if (teleportRequest == null || teleportRequest.otherPlayer() != executorPlayer) {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player didn't send a request!")).create();
         }
@@ -58,8 +57,6 @@ public class TeleportAcceptCommand {
                 executorPlayer.sendRichMessage("<green>Teleported to <gold>" + desiredPlayer.getName() + "<green>!");
                 desiredPlayer.sendRichMessage("<gold>" + executorPlayer.getName() + " <green>accepted your teleport request!");
         }
-
-
 
         return Command.SINGLE_SUCCESS;
     }
