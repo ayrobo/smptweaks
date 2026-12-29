@@ -3,5 +3,6 @@
 ### Features
 - Teleport requests (teleportask, teleporthere, teleportaccept, teleportcancel)
 - Configuration (griefing)
+- Direct messaging
 
-Currently in development using the experimental Paper framework.
+### *In development; everything may be subject to change.*
