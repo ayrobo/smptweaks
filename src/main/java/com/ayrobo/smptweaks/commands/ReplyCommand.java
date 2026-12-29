@@ -37,8 +37,8 @@ public class ReplyCommand {
         }
 
         String message = StringArgumentType.getString(context, "message");
-        desiredPlayer.sendRichMessage("<gray>" + executorPlayer.name() + ": " + message);
-        executorPlayer.sendRichMessage("<gray>" + executorPlayer.name() + ": " + message);
+        desiredPlayer.sendRichMessage("<aqua>[DM] <gray>" + executorPlayer.getName() + ": " + message);
+        executorPlayer.sendRichMessage("<aqua>[DM] <gray>" + executorPlayer.getName() + ": " + message);
 
         return Command.SINGLE_SUCCESS;
     }

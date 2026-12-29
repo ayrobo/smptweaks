@@ -49,8 +49,8 @@ public class MessageCommand {
         }
 
         String message = StringArgumentType.getString(context, "message");
-        executorPlayer.sendRichMessage("<gray>" + executorPlayer.name() + ": " + message);
-        desiredPlayer.sendRichMessage("<gray>" + executorPlayer.name() + ": " + message);
+        executorPlayer.sendRichMessage("<aqua>[DM] <gray>" + executorPlayer.getName() + ": " + message);
+        desiredPlayer.sendRichMessage("<aqua>[DM] <gray>" + executorPlayer.getName() + ": " + message);
 
         Plugin.playerChatDictionary.put(executorPlayer, desiredPlayer);
         Plugin.playerChatDictionary.put(desiredPlayer, executorPlayer);

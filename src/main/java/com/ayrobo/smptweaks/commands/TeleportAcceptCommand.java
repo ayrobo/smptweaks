@@ -58,6 +58,8 @@ public class TeleportAcceptCommand {
                 desiredPlayer.sendRichMessage("<gold>" + executorPlayer.getName() + " <green>accepted your teleport request!");
         }
 
+        TeleportHandler.teleportRequests.remove(desiredPlayer);
+
         return Command.SINGLE_SUCCESS;
     }
 }
