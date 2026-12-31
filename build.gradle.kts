@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.ayrobo"
-version = "0.2"
+version = "0.2.1"
 
 repositories {
     maven(url = "https://repo.papermc.io/repository/maven-public/") {
