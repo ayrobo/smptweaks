@@ -11,12 +11,13 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 public class PlayerListener implements Listener {
+    int autoRestartScheduleId = -1;
+
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        int autoRestartScheduleId = Plugin.Schedules.get("auto-restart");
-        if (autoRestartScheduleId != 0) {
+        if (autoRestartScheduleId != -1) {
             Bukkit.getScheduler().cancelTask(autoRestartScheduleId);
-            Plugin.Schedules.remove("auto-restart");
+            autoRestartScheduleId = -1;
             Plugin.Instance.getLogger().info("Aborting restart! (player joined)");
         }
     }
@@ -38,7 +39,7 @@ public class PlayerListener implements Listener {
 
         if (Bukkit.getServer().getOnlinePlayers().size() == 1 &&
                 Plugin.Instance.getConfig().getBoolean("auto-restart.enabled") &&
-                Plugin.Schedules.get("auto-restart") == null) {
+                autoRestartScheduleId == -1) {
             long ticks = Plugin.Instance.getConfig().getLong("auto-restart.ticks");
             if (ticks <= 0L) {
                 Plugin.Instance.getLogger().warning("Auto restart ticks is 0 or less! Using default value (5 minutes)...");
@@ -46,10 +47,10 @@ public class PlayerListener implements Listener {
             }
 
             Plugin.Instance.getLogger().info(String.format("Restarting server in %d seconds...", Math.floorDiv(ticks, 20)));
-            Plugin.Schedules.put("auto-restart", Bukkit.getScheduler().scheduleSyncDelayedTask(Plugin.Instance, () -> {
+            autoRestartScheduleId = Bukkit.getScheduler().scheduleSyncDelayedTask(Plugin.Instance, () -> {
                 Plugin.Instance.getLogger().info("Restarting server! (auto restart)");
                 Bukkit.getServer().restart();
-            }, ticks));
+            }, ticks);
         }
     }
 }

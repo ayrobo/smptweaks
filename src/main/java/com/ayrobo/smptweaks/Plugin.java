@@ -14,9 +14,7 @@ import java.util.List;
 
 public class Plugin extends JavaPlugin {
     public static Plugin Instance;
-
     public static Dictionary<Player, Player> MessageDictionary = new Hashtable<>();
-    public static Dictionary<String, Integer> Schedules = new Hashtable<>();
 
     @Override
     public void onEnable() {
