@@ -1,7 +1,7 @@
 grief:
   tnt-minecart-radius: 4.0
   allow-tnt: true
-  allow-creeper-grief: true
+  allow-creeper: true
 
 auto-restart:
   enabled: true

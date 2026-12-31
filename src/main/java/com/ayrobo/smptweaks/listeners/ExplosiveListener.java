@@ -15,19 +15,19 @@ public class ExplosiveListener implements Listener {
 
         switch (entityType) {
             case TNT_MINECART:
-                if (config.getBoolean("allow-tnt")) {
-                    float radius = (float) config.getDouble("tnt-minecart-radius");
+                if (config.getBoolean("grief.allow-tnt")) {
+                    float radius = (float) config.getDouble("grief.tnt-minecart-radius");
                     event.setRadius(radius);
                 } else {
                     event.setCancelled(true);
                 }
                 break;
             case TNT:
-                if (!config.getBoolean("allow-tnt"))
+                if (!config.getBoolean("grief.allow-tnt"))
                     event.setCancelled(true);
                 break;
             case CREEPER:
-                if (!config.getBoolean("allow-creeper-grief"))
+                if (!config.getBoolean("grief.allow-creeper"))
                     event.setRadius(0.0F);
                 break;
         }
