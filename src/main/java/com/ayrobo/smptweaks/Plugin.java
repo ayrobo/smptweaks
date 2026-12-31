@@ -11,13 +11,12 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Dictionary;
 import java.util.Hashtable;
 import java.util.List;
-import java.util.logging.Logger;
 
 public class Plugin extends JavaPlugin {
     public static Plugin Instance;
-    public Logger logger;
 
-    public static Dictionary<Player, Player> playerChatDictionary = new Hashtable<>();
+    public static Dictionary<Player, Player> MessageDictionary = new Hashtable<>();
+    public static Dictionary<String, Integer> Schedules = new Hashtable<>();
 
     @Override
     public void onEnable() {
@@ -34,11 +33,10 @@ public class Plugin extends JavaPlugin {
             event.registrar().register(TeleportAcceptCommand.createCommand(), List.of("tpaccept"));
             event.registrar().register(TeleportCancelCommand.createCommand(), List.of("tpcancel", "tpc"));
             event.registrar().register(TeleportHereCommand.createCommand(), List.of("tpaskhere", "tpahere"));
-            event.registrar().register(MessageCommand.createCommand(), List.of("msg", "m", "pm", "dm"));
+            event.registrar().register(MessageCommand.createCommand(), List.of("msg", "m", "dm"));
             event.registrar().register(ReplyCommand.createCommand(), List.of("r"));
         });
 
-        logger = getLogger();
-        logger.info("Initialized SMPTweaks");
+        getLogger().info("Initialized SMP Tweaks!");
     }
 }

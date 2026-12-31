@@ -4,5 +4,6 @@
 - Teleport requests (teleportask, teleporthere, teleportaccept, teleportcancel)
 - Configuration (griefing)
 - Direct messaging
+- Automatic restart
 
-### *In development; everything may be subject to change.*
+### *In development; anything may be subject to change.*

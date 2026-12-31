@@ -27,7 +27,7 @@ public class ReplyCommand {
             throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
         }
 
-        Player desiredPlayer = Plugin.playerChatDictionary.get(executorPlayer);
+        Player desiredPlayer = Plugin.MessageDictionary.get(executorPlayer);
         if (desiredPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("You didn't message anyone!")).create();
         }

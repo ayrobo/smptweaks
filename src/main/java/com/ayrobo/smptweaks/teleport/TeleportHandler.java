@@ -6,5 +6,5 @@ import java.util.Dictionary;
 import java.util.Hashtable;
 
 public class TeleportHandler {
-    public static Dictionary<Player, TeleportRequest> teleportRequests = new Hashtable<>();
+    public static Dictionary<Player, TeleportRequest> requests = new Hashtable<>();
 }

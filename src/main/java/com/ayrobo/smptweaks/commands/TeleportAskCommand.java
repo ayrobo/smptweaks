@@ -50,11 +50,11 @@ public class TeleportAskCommand {
             throw new SimpleCommandExceptionType(new LiteralMessage("You cannot teleport to yourself!")).create();
         }
 
-        if (TeleportHandler.teleportRequests.get(executorPlayer) != null) {
+        if (TeleportHandler.requests.get(executorPlayer) != null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("You already sent a request!")).create();
         }
 
-        TeleportHandler.teleportRequests.put(executorPlayer, new TeleportRequest(desiredPlayer, TeleportType.TO));
+        TeleportHandler.requests.put(executorPlayer, new TeleportRequest(desiredPlayer, TeleportType.TO));
 
         executorPlayer.sendRichMessage("<green>Sent a teleport request!");
         executorPlayer.sendRichMessage("<green>Type <gold>/teleportcancel <green>to cancel the request.");

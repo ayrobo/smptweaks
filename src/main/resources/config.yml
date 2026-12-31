@@ -1,5 +1,8 @@
-# Griefing
-tnt-minecart-radius: 4.0
+grief:
+  tnt-minecart-radius: 4.0
+  allow-tnt: true
+  allow-creeper-grief: true
 
-allow-tnt: true
-allow-creeper-grief: true
+auto-restart:
+  enabled: true
+  ticks: 12000

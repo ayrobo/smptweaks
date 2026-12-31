@@ -25,7 +25,7 @@ public class TeleportCancelCommand {
             throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
         }
 
-        if (TeleportHandler.teleportRequests.remove(executorPlayer) == null) {
+        if (TeleportHandler.requests.remove(executorPlayer) == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("You have no pending requests!")).create();
         }
 

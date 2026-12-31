@@ -17,7 +17,7 @@ import org.bukkit.entity.Player;
 public class TeleportAcceptCommand {
     public static LiteralCommandNode<CommandSourceStack> createCommand() {
         return Commands.literal("teleportaccept")
-                .requires(source -> source.getSender().hasPermission("smptweaks.teleportaccept"))
+                .requires(source -> source.getSender().hasPermission("smptweaks.teleportask"))
                 .then(Commands.argument("player", StringArgumentType.word())
                         .suggests((context, builder) -> {
                             Player executorPlayer = (Player) context.getSource().getExecutor();
@@ -36,12 +36,15 @@ public class TeleportAcceptCommand {
 
         Player desiredPlayer = Bukkit.getPlayer(desiredPlayerName);
         Player executorPlayer = (Player) context.getSource().getExecutor();
+        if (executorPlayer == null) {
+            throw new SimpleCommandExceptionType(new LiteralMessage("Could not find command executor!")).create();
+        }
 
         if (desiredPlayer == null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player does not exist!")).create();
         }
 
-        TeleportRequest teleportRequest = TeleportHandler.teleportRequests.get(desiredPlayer);
+        TeleportRequest teleportRequest = TeleportHandler.requests.get(desiredPlayer);
         if (teleportRequest == null || teleportRequest.otherPlayer() != executorPlayer) {
             throw new SimpleCommandExceptionType(new LiteralMessage("That player didn't send a request!")).create();
         }
@@ -58,8 +61,7 @@ public class TeleportAcceptCommand {
                 desiredPlayer.sendRichMessage("<gold>" + executorPlayer.getName() + " <green>accepted your teleport request!");
         }
 
-        TeleportHandler.teleportRequests.remove(desiredPlayer);
-
+        TeleportHandler.requests.remove(desiredPlayer);
         return Command.SINGLE_SUCCESS;
     }
 }

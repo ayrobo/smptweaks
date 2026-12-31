@@ -1,5 +1,5 @@
 name: SMPTweaks
-version: '0.1'
+version: '0.2'
 api-version: '26.3'
 authors:
   - AyRobo
@@ -13,9 +13,6 @@ permissions:
     default: op
   smptweaks.teleportask:
     description: Teleportation requests
-    default: true
-  smptweaks.teleportaccept:
-    description: Accept teleportation requests
     default: true
   smptweaks.message:
     description: Direct message players

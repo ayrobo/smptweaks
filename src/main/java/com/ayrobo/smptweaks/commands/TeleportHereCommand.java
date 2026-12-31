@@ -49,16 +49,16 @@ public class TeleportHereCommand {
             throw new SimpleCommandExceptionType(new LiteralMessage("You cannot teleport to yourself!")).create();
         }
 
-        if (TeleportHandler.teleportRequests.get(executorPlayer) != null) {
+        if (TeleportHandler.requests.get(executorPlayer) != null) {
             throw new SimpleCommandExceptionType(new LiteralMessage("You already sent a request!")).create();
         }
 
-        TeleportHandler.teleportRequests.put(executorPlayer, new TeleportRequest(desiredPlayer, TeleportType.HERE));
+        TeleportHandler.requests.put(executorPlayer, new TeleportRequest(desiredPlayer, TeleportType.HERE));
 
         executorPlayer.sendRichMessage("<green>Sent a teleport request!");
         executorPlayer.sendRichMessage("<green>Type <gold>/teleportcancel <green>to cancel the request.");
 
-        desiredPlayer.sendRichMessage("<gold>" + executorPlayer.getName() + " <green>wants to teleport to you!");
+        desiredPlayer.sendRichMessage("<gold>" + executorPlayer.getName() + " <green>wants you to teleport!");
         desiredPlayer.sendRichMessage("<green>Type <gold>/teleportaccept " + executorPlayer.getName() + " <green>to accept the request.");
 
         return Command.SINGLE_SUCCESS;
