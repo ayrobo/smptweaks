@@ -19,12 +19,12 @@ public class ExplosiveListener implements Listener {
                     float radius = (float) config.getDouble("grief.tnt-minecart-radius");
                     event.setRadius(radius);
                 } else {
-                    event.setCancelled(true);
+                    event.setRadius(0.0F);
                 }
                 break;
             case TNT:
                 if (!config.getBoolean("grief.allow-tnt"))
-                    event.setCancelled(true);
+                    event.setRadius(0.0F);
                 break;
             case CREEPER:
                 if (!config.getBoolean("grief.allow-creeper"))
